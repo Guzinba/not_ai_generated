@@ -3,3 +3,4 @@ __pycache__/
 out/
 temp_map_*.json
 benchmarks_v2/cases/
+solutions/

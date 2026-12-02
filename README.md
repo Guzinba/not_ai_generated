@@ -59,6 +59,41 @@ Final run summary (1000 cases, official evaluator):
 - greedy: avg makespan 65.71 min, avg distance 101.24 km
 - team distance better on 648/1000 cases; team makespan better on 295/1000
 
+## Getting solution files
+
+Single case (writes the submitted-path solution and a stop-plan-only variant):
+
+    python team_solution.py benchmarks_v2/cases/easy_daytime_s46.json solutions/easy_daytime_s46.json
+
+This produces `solutions/easy_daytime_s46.json` (with explicit `edge_ids`, the mode used
+for the main comparison table) and `solutions/easy_daytime_s46_auto.json` (stop plan only,
+evaluator router). The `_auto` variant is what you load into the visualizer if you want to
+see the evaluator's own reroute marker at a closure.
+
+All 1000 cases at once:
+
+    python export_solutions.py benchmarks_v2/cases solutions
+
+Reference greedy baseline for any case:
+
+    python benchmarks_v2/benchmark.py solve benchmarks_v2/cases/easy_daytime_s46.json greedy_s46.json
+
+Verify any solution before submitting or loading into the visualizer:
+
+    python benchmarks_v2/benchmark.py evaluate benchmarks_v2/cases/easy_daytime_s46.json solutions/easy_daytime_s46.json
+
+Batch metrics (team vs greedy, both path modes) and per-difficulty summary:
+
+    python run_team.py benchmarks_v2/cases
+    python aggregate_summary.py
+
+`team_vs_greedy.csv` (committed) holds per-case results of the final run.
+`solutions/` is gitignored because it is fully reproducible with the commands above;
+`examples/` keeps a few hand-picked solutions for the demo.
+
+Visualizer: open `vizualizator.html`, load the case JSON and a solution JSON, press Start.
+See `VIZUALIZATOR_GUIDE.md`.
+
 ## Methodology
 1. Imbalance computation: delta = available - target per station; transfer tasks in chunks <= 10.
 2. Two candidate planners: (a) nearest-donor pairing + earliest-finish van assignment
