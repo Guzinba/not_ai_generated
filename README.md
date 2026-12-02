@@ -23,7 +23,7 @@ time) and total distance.
 - `benchmarks_v2/` — official benchmark suite v2: `benchmark.py` (evaluator CLI),
   `generate.py` (deterministic corpus generator), `manifest.json` (sha256 fingerprints),
   `reference/` (reference solutions), `results/` (no_op and greedy baselines).
-  `benchmarks_v2/cases/` is NOT committed; regenerate it (see below).
+  `benchmarks_v2/cases/` is included in this checkout and can be regenerated (see below).
 - `team_solution.py` — our solver: portfolio of two heuristics + closure-aware routing.
 - `run_team.py` — batch evaluation of our solution vs greedy over the whole corpus.
 - `aggregate_summary.py` — per-difficulty aggregation of `team_vs_greedy.csv`.
@@ -50,20 +50,16 @@ Prints per-van finish time and distance, then evaluator metrics
 ## Full benchmark vs greedy
     python run_team.py benchmarks_v2/cases
     python aggregate_summary.py
-`run_team.py` writes `team_vs_greedy.csv` with three columns per case: team (submitted
+`run_team.py` writes `team_vs_greedy.csv` with metrics, completion status and evaluator errors for each mode: team (submitted
 edge_ids), auto (stop-plan only, evaluator router), greedy baseline.
 
-Final run summary (1000 cases, official evaluator):
-- complete: 1000/1000 (easy 331, medium 330, hard 330, edge 9)
-- team: avg makespan 81.31 min, avg distance 95.67 km
-- greedy: avg makespan 65.71 min, avg distance 101.24 km
-- team distance better on 648/1000 cases; team makespan better on 295/1000
+Final run: both modes complete 1000/1000, zero evaluator errors. Explicit edge_ids: average makespan 71.57 min, distance 96.73 km; auto: 71.63 min, 96.78 km. Greedy: 65.71 min, 101.24 km. Explicit-mode wins: distance 557/1000, makespan 361/1000; auto wins: 551/1000 and 356/1000. Full per-difficulty tables: [docs/results.md](docs/results.md).
 
 ## Getting solution files
 
 Single case (writes the submitted-path solution and a stop-plan-only variant):
 
-    python team_solution.py benchmarks_v2/cases/easy_daytime_s46.json solutions/easy_daytime_s46.json
+    python team_solution.py benchmarks_v2/cases/easy_daytime_s46.json examples/final/easy_daytime_s46.json
 
 This produces `solutions/easy_daytime_s46.json` (with explicit `edge_ids`, the mode used
 for the main comparison table) and `solutions/easy_daytime_s46_auto.json` (stop plan only,
@@ -102,7 +98,8 @@ See `VIZUALIZATOR_GUIDE.md`.
 3. Closure-aware time-dependent Dijkstra for every leg: an edge is unusable if a closure
    event applies at or before the entry minute. Explicit `edge_ids` submitted for every leg.
 4. Portfolio selection: among deadline-feasible candidates pick minimum total distance;
-   fallback to minimum makespan if none feasible.
+   fallback to minimum makespan if none feasible. A local search then attempts to improve
+   makespan; the official evaluator checks the resulting plan before it is accepted.
 5. Every plan validated by `benchmarks_v2/benchmark.py evaluate` before reporting.
 
 ## Evaluation modes (per uniform_rules_for_everyone.txt)
@@ -111,8 +108,9 @@ See `VIZUALIZATOR_GUIDE.md`.
 - Secondary table: stop-plan only, evaluator router (`auto_*` columns of the CSV).
   The two modes answer different questions and are never mixed in one table.
 - Same evaluator version, same manifest corpus, same deadlines for team and greedy.
-- greedy is a baseline heuristic: feasible on the published corpus, not globally optimal
-  (see `uniform_rules_for_everyone.txt`, worked example easy_daytime_s11).
+- greedy is a baseline heuristic: feasible on the published corpus, not globally optimal.
+  The referenced shared rules file is absent from this checkout, so its exact wording
+  and worked example have not been verified here.
 
 ## Visualizer
 Open `vizualizator.html` in a browser, load a Case JSON from `benchmarks_v2/cases/` and a
@@ -121,10 +119,49 @@ vans drive; closures and reroute markers are shown. Details in `VIZUALIZATOR_GUI
 
 ## External code and acknowledgements
 - `benchmarks_v2` suite: provided by the hackathon benchmark team (Week 14 slides).
-- `vizualizator.html`: provided by [author / team name].
+- `vizualizator.html`: external course/team visualizer, absent from this checkout; author attribution must be supplied by the team before submission.
 - LLM assistants were used within hackathon rules ("any technical stacks, LLMs, libraries
-  are allowed"); all committed code was executed, reviewed and is understood by the team.
+  are allowed", as recorded in this README). An LLM assisted with DEV4 scripts, documentation
+  and validation. The team must verify the applicable course policy and review and understand
+  the code before submission; this run does not certify every member's understanding.
 
 ## Academic integrity
 Prototype developed in a short time per hackathon rules; small bugs are acceptable,
 core functionality works. No plagiarism (Lecture 1 rules).
+## How to reproduce the numbers in the slides
+
+Run from the repository root with Python 3.10+ (validated with Python 3.11.4), no packages required:
+
+```sh
+python benchmarks_v2/generate.py
+python -m unittest discover -s benchmarks_v2 -p "test_*.py"
+python run_team.py benchmarks_v2/cases
+python aggregate_summary.py
+python export_solutions.py benchmarks_v2/cases examples/final --ids easy_daytime_s46 medium_morning_s11 hard_daytime_s100 edge_closure_detour --include-cases
+```
+
+The unit tests compare all regenerated case SHA256 hashes against the published manifest.
+For an independent check that regeneration did not change the published manifest:
+
+```sh
+git diff --exit-code -- benchmarks_v2/manifest.json benchmarks_v2/reference
+```
+
+The runner evaluates every case in both team modes and greedy, records errors in the CSV,
+and exits unsuccessfully if any run is incomplete or invalid. The aggregator generates
+`docs/results.md` directly from that CSV, including overall and per-difficulty tables,
+completion counts and strict distance/makespan win counts. Solver SHA256 is recorded in
+that report so a later solver change requires a fresh run. Per-case km values are rounded
+to two decimals before averaging and comparing; makespans retain evaluator precision.
+
+Portable demo inputs and both solution modes are committed under `examples/final/`.
+Load matching `.case.json` and `.json` (or `.auto.json`) into the external visualizer.
+No generated corpus folder is needed to load those saved demos. See its local README.
+
+Deadline and closed-road violations cause official evaluation errors. A successful complete
+run therefore has zero such violations. This evaluator does not measure vehicle collisions.
+Greedy is a **baseline heuristic, not an optimum**; no optimality claim is made.
+The shared rules and visualizer are external assets missing from this checkout; obtain them
+from the team if required for the presentation. Team identities above remain placeholders.
+
+Cross-platform reproducibility fix: the external benchmark JSON writer now explicitly uses LF line endings, preserving the published SHA256 values on Windows as well as Unix. Evaluator logic is unchanged.
