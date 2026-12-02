@@ -10,7 +10,25 @@ def _load_benchmark():
         if (c / 'benchmark.py').is_file():
             sys.path.insert(0, str(c))
             break
-    import benchmark as B
+
+    # 1. Пытаемся сделать так, как задумывал автор команды
+    try:
+        import benchmarks_v2 as B
+        # Проверяем, есть ли там нужные функции
+        if hasattr(B, 'read_json') and hasattr(B, 'evaluate'):
+            return B
+    except ImportError:
+        pass
+
+    # 2. Если не вышло (как у тебя), делаем аварийный импорт конкретного файла
+    import importlib.util
+    benchmark_path = here / 'benchmarks_v2' / 'benchmark.py'
+    if not benchmark_path.exists():
+        benchmark_path = Path.cwd() / 'benchmarks_v2' / 'benchmark.py'
+
+    spec = importlib.util.spec_from_file_location("benchmark_module", benchmark_path)
+    B = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(B)
     return B
 
 
