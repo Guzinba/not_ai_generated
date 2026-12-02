@@ -1,0 +1,115 @@
+{
+  "reroutes": [
+    {
+      "at_minute": 9.81,
+      "truck_id": "v0",
+      "node_id": "n020",
+      "station_id": "s037",
+      "closed_edge_ids": [
+        "n036_n035"
+      ],
+      "old_edge_ids": [
+        "n020_n028",
+        "n028_n036",
+        "n036_n035",
+        "n035_n043"
+      ],
+      "new_edge_ids": [
+        "n020_n028",
+        "n028_n036",
+        "n036_n044",
+        "n044_n043"
+      ]
+    },
+    {
+      "at_minute": 12.55,
+      "truck_id": "v3",
+      "node_id": "n040",
+      "station_id": "s043",
+      "closed_edge_ids": [
+        "n050_n051"
+      ],
+      "old_edge_ids": [
+        "n040_n048",
+        "n048_n049",
+        "n049_n050",
+        "n050_n051"
+      ],
+      "new_edge_ids": [
+        "n040_n041",
+        "n041_n042",
+        "n042_n043",
+        "n043_n051"
+      ]
+    },
+    {
+      "at_minute": 20.55,
+      "truck_id": "v0",
+      "node_id": "n027",
+      "station_id": "s044",
+      "closed_edge_ids": [
+        "n035_n036"
+      ],
+      "old_edge_ids": [
+        "n027_n035",
+        "n035_n036",
+        "n036_n044",
+        "n044_n052"
+      ],
+      "new_edge_ids": [
+        "n027_n028",
+        "n028_n036",
+        "n036_n044",
+        "n044_n052"
+      ]
+    },
+    {
+      "at_minute": 55.79000000000001,
+      "truck_id": "v0",
+      "node_id": "n050",
+      "station_id": "s027",
+      "closed_edge_ids": [
+        "n050_n051"
+      ],
+      "old_edge_ids": [
+        "n050_n051",
+        "n051_n052",
+        "n052_n044",
+        "n044_n045",
+        "n045_n037",
+        "n037_n029"
+      ],
+      "new_edge_ids": [
+        "n050_n042",
+        "n042_n034",
+        "n034_n026",
+        "n026_n027",
+        "n027_n028",
+        "n028_n029"
+      ]
+    },
+    {
+      "at_minute": 83.07000000000002,
+      "truck_id": "v0",
+      "node_id": "n045",
+      "station_id": "s029",
+      "closed_edge_ids": [
+        "n036_n035"
+      ],
+      "old_edge_ids": [
+        "n045_n037",
+        "n037_n036",
+        "n036_n035",
+        "n035_n034",
+        "n034_n033"
+      ],
+      "new_edge_ids": [
+        "n045_n044",
+        "n044_n043",
+        "n043_n042",
+        "n042_n034",
+        "n034_n033"
+      ]
+    }
+  ]
+}
