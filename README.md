@@ -2,15 +2,15 @@
 
 Smart rebalancing and routing of shared scooters: Introduction to AI (Fall 2026) hackathon prototype.
 
-## Team and responsibilities
+## Team
 
-| Member | IU email | Role |
-| --- | --- | --- |
-| Saveliy Gusev | [s.gusev@innopolis.university](mailto:s.gusev@innopolis.university) | Team Lead — Presentation and Q&A |
-| Amira Khaliulova | [a.khaliullova@innopolis.university](mailto:a.khaliullova@innopolis.university) | DEV 1 — Git, CI and Repository Management |
-| Davlat Islamov | [d.islamov@innopolis.university](mailto:d.islamov@innopolis.university) | DEV 2 — Solver Optimization |
-| Daria Gorshkova | [d.gorshkova@innopolis.university](mailto:d.gorshkova@innopolis.university) | DEV 3 — Reactive Replanning and Visualization |
-| Dilya Akhmerova | [d.akhmerova@innopolis.university](mailto:d.akhmerova@innopolis.university) | DEV 4 — Data, Reproducibility and Documentation |
+| Name | IU Email | GitHub | Role |
+| --- | --- | --- | --- |
+| Saveliy Gusev | s.gusev@innopolis.university | Guzinba | Team lead, solver core, evaluation harness, repository, presentation |
+| Davlat Islamov | d.islamov@innopolis.university | deiv4ik | Makespan balancing, inter-van task rebalancing, solver profiling |
+| Amira Khaliullova | a.khaliullova@innopolis.university | Erusiaaa | Reactive replanning demo, reroute log verification, visualizer integration |
+| Daria Gorshkova | d.gorshkova@innopolis.university | dayeon761 | Benchmark validation, edge-case analysis, results cross-check |
+| Dilya Akhmerova | d.akhmerova@innopolis.university | akhmer-dilya | Presentation materials, uniform-rules compliance, documentation |
 
 All five team members actively contributed to the project.
 
