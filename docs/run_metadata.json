@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-02T16:35:50.445338+00:00",
+  "completed_utc": "2026-12-02T16:42:44.554674+00:00",
+  "python": "3.11.4",
+  "command": [
+    "python",
+    "run_team.py",
+    "benchmarks_v2/cases",
+    "--frozen"
+  ],
+  "cases_dir": "benchmarks_v2/cases",
+  "sources": {
+    "team_solution.py": "a88150522d04670820fc58b10541cfe26b73dcd6e8f79fa5b19257f64f76d5d6",
+    "run_team.py": "dd703e1c90d64846c4881be1368ad78a776e446a8d05e5cea83e10081dabe2b1",
+    "artifact_provenance.py": "b303860a6e7845b1895ba474d9d51ff0ac28b2379db9c072ba53aff93ca66592",
+    "benchmarks_v2/benchmark.py": "6c83fc9fa458ff3962a33129e8961e35d686bb917f8b0ba125af19ff9dcb373d",
+    "benchmarks_v2/generate.py": "f1ab2e149554062a47b0e81f19b4a964f872c39af90a2eef82c2c510072b7b42",
+    "benchmarks_v2/manifest.json": "2d565e01863157d43734cd97a441672a9371c2cdd3b79d333221d0c687b72db6"
+  },
+  "csv_sha256": "311938ba387804e2654690593be85d3c417168d7f7b55ee53def930155d182c9",
+  "case_count": 1000,
+  "frozen": true,
+  "freeze_status": "Team-confirmed freeze (asserted with --frozen)"
+}

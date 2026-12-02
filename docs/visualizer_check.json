@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "name": "easy_daytime_s46.json",
+      "complete": true,
+      "makespan": 21.979999999999997,
+      "distance": 21.93,
+      "python_distance": 21.93,
+      "distance_delta": 0,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "21.93 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "easy_daytime_s46.auto.json",
+      "complete": true,
+      "makespan": 21.979999999999997,
+      "distance": 21.93,
+      "python_distance": 21.93,
+      "distance_delta": 0,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "21.93 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "edge_closure_detour.json",
+      "complete": true,
+      "makespan": 8,
+      "distance": 4.9,
+      "python_distance": 4.9,
+      "distance_delta": 0,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "4.90 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "edge_closure_detour.auto.json",
+      "complete": true,
+      "makespan": 8,
+      "distance": 4.9,
+      "python_distance": 4.9,
+      "distance_delta": 0,
+      "reroutes": 1,
+      "python_reroutes": 1,
+      "display_distance": "4.90 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "hard_daytime_s100.json",
+      "complete": true,
+      "makespan": 100.94,
+      "distance": 164.89,
+      "python_distance": 164.89,
+      "distance_delta": 0,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "164.89 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "hard_daytime_s100.auto.json",
+      "complete": true,
+      "makespan": 100.94,
+      "distance": 164.89,
+      "python_distance": 164.9,
+      "distance_delta": -0.010000000000019327,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "164.89 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "medium_morning_s11.json",
+      "complete": true,
+      "makespan": 61.01,
+      "distance": 63.00999999999998,
+      "python_distance": 63.00999999999998,
+      "distance_delta": 0,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "63.01 km",
+      "animation_advanced": true
+    },
+    {
+      "name": "medium_morning_s11.auto.json",
+      "complete": true,
+      "makespan": 61.01,
+      "distance": 63.00999999999998,
+      "python_distance": 63.00999999999998,
+      "distance_delta": 0,
+      "reroutes": 0,
+      "python_reroutes": 0,
+      "display_distance": "63.01 km",
+      "animation_advanced": true
+    }
+  ],
+  "errors": [],
+  "browser": "Microsoft Edge headless",
+  "scope": "Real file inputs, Start/Pause, animation clock and rendering; one auto distance differs by 0.01 km; Python is authoritative",
+  "visualizer_sha256": "7b6be545a0652478802b56e0ee2bcd17f4bb2c7e4eec0a9786b43eba214027a3",
+  "solver_sha256": "a88150522d04670820fc58b10541cfe26b73dcd6e8f79fa5b19257f64f76d5d6",
+  "csv_sha256": "311938ba387804e2654690593be85d3c417168d7f7b55ee53def930155d182c9",
+  "demo_hashes": {
+    "easy_daytime_s46.auto.json": "69ee5e39cfcbd0ee74635c1ac9cf7bb84d0f59382f95ebb6d12942f9d05fc8ad",
+    "easy_daytime_s46.case.json": "9ad768393b9e784f1251c4e621bba6a6d4e8eaed5767e90648b45d332b981182",
+    "easy_daytime_s46.json": "c58329ac72385cbd8856be21b38ef0ccfc55135fbd4854a84b088a608ef3b699",
+    "edge_closure_detour.auto.json": "018533401e9aa06116db4361889c109edfb279858cf340afc9699a0bbe724e97",
+    "edge_closure_detour.case.json": "e472070d6b074007098a0a3ef98b3503d8b3f94bfd0086607f8aebc118603663",
+    "edge_closure_detour.json": "5be9151dc970f0c6774923cd52162c74755361107fad3b342eebd464cca348f7",
+    "hard_daytime_s100.auto.json": "8b6ce8672aed45b47ed5b259056d394b101976ba8a2f09a3e15704ba1abc1395",
+    "hard_daytime_s100.case.json": "e45443cf5451f935253e6c382b5fdaa06682cca24a67c82f0489cf474370149a",
+    "hard_daytime_s100.json": "744353be99790b504ed8f1a8f7e45f0004a157a223abf2aaf844f447276da8ff",
+    "medium_morning_s11.auto.json": "a51b71e7eda607a91083aa00da0ed8b41734b365aec891847d656fdcac46ab80",
+    "medium_morning_s11.case.json": "a88486dd19e33d865e99fd66cf946b4daea5f610b5b33d2c1f53ded16efb240a",
+    "medium_morning_s11.json": "e6cb872c583368ea8d4a72afd39c2382fca3c90762211c20b524892d96531db0"
+  },
+  "screenshot": "out/visualizer.png (ignored local verification artifact)"
+}

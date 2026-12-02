@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "7dd6c9f8ff074483a3a477e8caa593c422783af6204f1bae64c200c528e63d7d",
+  "case_count": 1000,
+  "all_case_hashes_match": true,
+  "manifest_matches": true,
+  "generator_matches": true,
+  "reference_answers_match": true,
+  "evaluator_difference": "Only explicit LF in JSON writer; evaluation logic unchanged",
+  "assets": {
+    "vizualizator.html": "7b6be545a0652478802b56e0ee2bcd17f4bb2c7e4eec0a9786b43eba214027a3",
+    "VIZUALIZATOR_GUIDE.md": "9378a3a6be6cdaabbadfea6f6cb1b7ee1e7b8293e8f3ca1141b90d13212f65ca",
+    "uniform_rules_for_everyone.txt": "52026633e62d9f617e93577156daa4ea9b5dd2962076df2305ca862f2dbbe1ef"
+  },
+  "greedy_counterexample": {
+    "case": "easy_daytime_s11",
+    "greedy_km": 18.299999999999997,
+    "greedy_make": 22.96,
+    "swapped_km": 18.15,
+    "swapped_make": 23.46,
+    "both_complete": true
+  }
+}
