@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "cases": 1000,
+  "explicit_stops": 39612,
+  "auto_stops": 39612,
+  "empty_paths_checked": 917,
+  "missing_explicit_edge_ids": 0,
+  "unexpected_auto_edge_ids": 0,
+  "csv_sha256": "311938ba387804e2654690593be85d3c417168d7f7b55ee53def930155d182c9",
+  "solver_sha256": "a88150522d04670820fc58b10541cfe26b73dcd6e8f79fa5b19257f64f76d5d6",
+  "greedy_mode": "Official greedy stop plan evaluated by the official router in both comparison tables",
+  "scope": "Known closures at input time; this audit does not certify online replanning"
+}

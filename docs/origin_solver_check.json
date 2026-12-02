@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-12-02T16:36:11.034847+00:00",
+  "origin_main": "acc90934602ef7322d6731a1e4072e416177df7e",
+  "local_sha256": "a88150522d04670820fc58b10541cfe26b73dcd6e8f79fa5b19257f64f76d5d6",
+  "origin_blob_sha256": "9d7d2da225ce1a740418b93e3b82707fd029172e0c1e8a98b4576b4a27118965",
+  "normalized_sha256": "9d7d2da225ce1a740418b93e3b82707fd029172e0c1e8a98b4576b4a27118965",
+  "comparison": "Equal after CRLF-to-LF normalization; git fetch origin completed successfully; working files were not merged or reset",
+  "freeze_context": "Final run with --frozen requested by user after team said the solver is likely final; this records that requested designation, not an independently verified team decision"
+}

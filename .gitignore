@@ -1,7 +1,31 @@
+# Python caches and disposable test/coverage output.
 __pycache__/
-*.pyc
-out/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Bulk solver exports, browser profiles/screenshots and scratch verification files.
+/solutions/
+/out/
+/benchmarks_v2/results/
 temp_map_*.json
-solutions/
-my_solution.json
-sol_*.json
+/my_solution.json
+/sol_*.json
+*.tmp
+*.log
+
+# Reproducible generated inputs. Existing tracked official cases stay tracked;
+# this only excludes additional untracked files generated in this directory.
+/benchmarks_v2/cases/
+
+# Local distribution archives duplicate the versioned expanded assets.
+/examples.zip
+/benchmarks_v2.zip
+
+# Keep docs/, examples/, team_vs_greedy.csv, manifest/reference answers,
+# source scripts, tests and supplied HTML/guide/rules eligible for versioning.
